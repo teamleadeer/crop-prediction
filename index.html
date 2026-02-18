@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Yield Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+    <h2>Crop Yield Prediction</h2>
+
+    <form method="POST">
+        <input type="number" step="any" name="rainfall" placeholder="Enter Rainfall" required>
+        <input type="number" step="any" name="temperature" placeholder="Enter Temperature" required>
+        <input type="number" step="any" name="fertilizer" placeholder="Enter Fertilizer Amount" required>
+        <button type="submit">Predict Yield</button>
+    </form>
+
+    {% if result %}
+        <h3>Predicted Yield: {{ result }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
